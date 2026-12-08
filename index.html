@@ -318,7 +318,6 @@
         </button>
       </div>
       <p class="audio-note" id="audioNote" hidden></p>
-      <p class="sentence" id="sentence" lang="en-US"></p>
       <div class="speech" id="speech" hidden aria-live="polite">
         <p class="heard" id="heard"></p>
         <div class="score" id="score" hidden><b id="pct">0%</b><span id="verdict"></span></div>
@@ -326,6 +325,7 @@
         <p class="small" id="legend" hidden>Verde: bien dicha · Ámbar con onda: casi · Rojo tachado: no se entendió</p>
       </div>
       <div class="answer" id="answer" hidden>
+        <p class="sentence" id="sentence" lang="en-US"></p>
         <p class="es" id="es"></p>
       </div>
     </div>
@@ -768,7 +768,8 @@ function scoreSpeech(target, heard) {
     var sc = $('score'); sc.hidden = false; sc.className = 'score ' + (pass ? 'pass' : best.pct >= thr - 20 ? 'mid' : 'low');
     $('pct').textContent = best.pct + '%';
     $('verdict').textContent = pass ? '¡Desbloqueada!' : 'Necesitas ' + thr + '%. Escucha otra vez y repite.';
-    var fb = $('fb'); fb.textContent = ''; fb.hidden = false; $('legend').hidden = false;
+    // El detalle por palabra muestra la frase: solo se ve cuando se desbloquea.
+    var fb = $('fb'); fb.textContent = ''; fb.hidden = !pass; $('legend').hidden = !pass;
     best.words.forEach(function (x, i) {
       var s = document.createElement('span'); s.className = x.c; s.textContent = x.t; fb.appendChild(s);
       if (i < best.words.length - 1) fb.appendChild(document.createTextNode(' '));
