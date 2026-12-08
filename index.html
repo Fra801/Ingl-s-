@@ -645,7 +645,7 @@ function scoreSpeech(target, heard) {
       $('voiceNote').textContent = 'Este dispositivo no muestra voces en inglés de EE. UU. Se usará la predeterminada con acento americano si existe.';
       return;
     }
-    var auto = document.createElement('option'); auto.value = ''; auto.textContent = 'Automática (la mejor disponible)'; sel.appendChild(auto);
+    var auto = document.createElement('option'); auto.value = ''; auto.textContent = 'Automática: ' + bestVoice().name; sel.appendChild(auto);
     voices.forEach(function (v) { var o = document.createElement('option'); o.value = v.name; o.textContent = v.name; sel.appendChild(o); });
     sel.value = state.set.voice || '';
     $('voiceNote').textContent = voices.length + ' voces de EE. UU. disponibles en este dispositivo.';
@@ -654,7 +654,22 @@ function scoreSpeech(target, heard) {
     if (!voices.length) return null;
     var named = voices.find(function (v) { return v.name === state.set.voice; });
     if (named) return named;
-    return voices.find(function (v) { return PREFER.test(v.name); }) || voices[0];
+    return bestVoice();
+  }
+  // Prioriza las voces de mejor calidad: Premium > Mejorada > Natural/neuronal > conocidas.
+  function voiceScore(v) {
+    var n = v.name;
+    if (/premium/i.test(n)) return 5;
+    if (/enhanced|mejorada|améliorée|verbessert/i.test(n)) return 4;
+    if (/natural|neural|online/i.test(n)) return 3;
+    if (PREFER.test(n)) return 2;
+    if (/compact|eloquence|novelty/i.test(n)) return 0;
+    return 1;
+  }
+  function bestVoice() {
+    var best = null, bs = -1;
+    voices.forEach(function (v) { var s = voiceScore(v); if (s > bs) { bs = s; best = v; } });
+    return best;
   }
   var timer = null;
   function speak(text, slow) {
