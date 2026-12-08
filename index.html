@@ -677,13 +677,20 @@ function scoreSpeech(target, heard) {
     try {
       speechSynthesis.cancel(); clearTimeout(timer);
       timer = setTimeout(function () {
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US';
-        var v = pickVoice(); if (v) u.voice = v;
-        u.rate = slow ? 0.62 : 0.92;
-        u.onstart = function () { $('play').classList.add('on'); };
-        u.onend = u.onerror = function () { $('play').classList.remove('on'); };
-        speechSynthesis.speak(u);
+        // Despacio: en algunos teléfonos (iPhone con voces Premium) bajar la velocidad casi no se nota,
+        // así que en las frases se dice palabra por palabra, con una pausa entre cada una.
+        var words = String(text).split(/\s+/).filter(Boolean);
+        var parts = slow && words.length > 1 ? words : [text];
+        var v = pickVoice();
+        parts.forEach(function (t, i) {
+          var u = new SpeechSynthesisUtterance(t);
+          u.lang = 'en-US'; if (v) u.voice = v;
+          u.rate = slow ? (parts.length > 1 ? 0.75 : 0.5) : 0.92;
+          if (i === 0) u.onstart = function () { $('play').classList.add('on'); };
+          if (i === parts.length - 1) u.onend = function () { $('play').classList.remove('on'); };
+          u.onerror = function () { $('play').classList.remove('on'); };
+          speechSynthesis.speak(u);
+        });
       }, 60);
     } catch (e) {}
   }
