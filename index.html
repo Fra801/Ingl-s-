@@ -783,7 +783,9 @@ function scoreSpeech(target, heard) {
     $('pct').textContent = best.pct + '%';
     $('verdict').textContent = pass ? '¡Desbloqueada!' : 'Necesitas ' + thr + '%. Escucha otra vez y repite.';
     // El detalle por palabra muestra la frase: solo se ve cuando se desbloquea.
-    var fb = $('fb'); fb.textContent = ''; fb.hidden = !pass; $('legend').hidden = !pass;
+    // En vocabulario la palabra ya aparece al desbloquear: no repetirla ni mostrar la leyenda de colores.
+    var showFb = pass && w.lvl !== 'VOC';
+    var fb = $('fb'); fb.textContent = ''; fb.hidden = !showFb; $('legend').hidden = !showFb;
     best.words.forEach(function (x, i) {
       var s = document.createElement('span'); s.className = x.c; s.textContent = x.t; fb.appendChild(s);
       if (i < best.words.length - 1) fb.appendChild(document.createTextNode(' '));
