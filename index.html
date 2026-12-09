@@ -735,14 +735,16 @@ function scoreSpeech(target, heard) {
     if (micDenied) return IOS ? 'El micrófono está bloqueado para este sitio. En Safari toca aA, luego Ajustes del sitio web, Micrófono y elige Permitir.' : 'El micrófono está bloqueado para este sitio. Permítelo desde el candado de la barra de direcciones y recarga la página.';
     return '';
   }
-  function voiceOn() { return !!state.set.req && !micReason(); }
+  function isVoc() { return !!(current && BYID[current.r] && BYID[current.r].lvl === 'VOC'); }
+  // En vocabulario no se pide decir la palabra: se toca y se ve la traducción.
+  function voiceOn() { return !!state.set.req && !micReason() && !isVoc(); }
 
   function buildActions() {
     var a = $('actions'); a.textContent = '';
     if (!voiceOn()) {
       var b = document.createElement('button'); b.className = 'reveal'; b.id = 'reveal'; b.textContent = 'Ver traducción';
       b.addEventListener('click', function () { reveal(); }); a.appendChild(b);
-      $('hint').textContent = (state.set.req && micReason()) ? micReason() + ' Puedes ver la traducción sin hablar.' : 'Teclas: Espacio muestra la traducción · 1 a 4 califican · R repite el audio';
+      $('hint').textContent = (state.set.req && !isVoc() && micReason()) ? micReason() + ' Puedes ver la traducción sin hablar.' : 'Teclas: Espacio muestra la traducción · 1 a 4 califican · R repite el audio';
       return;
     }
     var m = document.createElement('button'); m.className = 'mic'; m.id = 'mic'; m.innerHTML = MIC_SVG + '<span id="micLbl">Decir la frase</span>';
