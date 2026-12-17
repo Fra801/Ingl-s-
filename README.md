@@ -1,6 +1,10 @@
 # Inglés Diario
 
-Tarjetas de frases con repetición espaciada y práctica de pronunciación. Tu progreso es solo tuyo.
+Tarjetas de vocabulario en inglés con repetición espaciada. Tu progreso es solo tuyo.
+
+## Audio
+
+Cada palabra tiene su audio en `audio/` (normal y despacio), generado con una voz neuronal de inglés americano (Kokoro, voz `af_heart`). Si falta un archivo, la app usa la voz del dispositivo.
 
 ## Iniciar sesión
 
