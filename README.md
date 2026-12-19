@@ -6,6 +6,10 @@ Tarjetas de vocabulario en inglés con repetición espaciada. Tu progreso es sol
 
 Cada palabra tiene su audio en `audio/` (normal y despacio), generado con una voz neuronal de inglés americano (Kokoro, voz `af_heart`). Si falta un archivo, la app usa la voz del dispositivo.
 
+## Mazos
+
+En **Ajustes** puedes elegir qué practicar: **Vocabulario** (palabras de uso diario), **AutoCAD** (todos los términos, comandos y opciones del programa, con su traducción) o **Todo** (los dos mezclados). El audio de AutoCAD se generó con la misma voz y técnica que el resto.
+
 ## Iniciar sesión
 
 Se inicia sesión únicamente con un token de GitHub:
